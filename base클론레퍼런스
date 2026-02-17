@@ -1,0 +1,23 @@
+Base 클론용 레퍼런스 오디오(파일)랑 그 대본(ref_text) 2개 정도 준비 가능해?
+
+Base 클론 레퍼런스 오디오: 몇 개가 적당?
+“합격용”이면 최소 2개면 됩니다(남/여 또는 톤 대비 큰 2명). 데모도 clone에서 ref_audio와 ref_text를 받으며, ref_text가 없으면 “x-vector only(품질 하락)” 모드를 따로 둡니다.
+​
+
+추천 구성(빠르게 현실적인 결론 내기)
+
+2명(각 10~20초): 조용한 환경, 동일 마이크, 한국어 대본 정확히 작성(ref_text).
+​
+
+각 레퍼런스로 타깃 텍스트 5개(너 A/C에서 숫자 포함 2개 + 일반 대화 2개 + 장문 1개).
+
+추가로 “x-vector only”로도 1회씩 돌려서, transcript 준비가 운영상 어려울 때 품질이 얼마나 떨어지는지 가늠.
+​
+다음 단계(원하면 내가 만들어줄 산출물)
+너가 이미 test_sentences.json을 만들었으니, 다음을 같이 만들면 “1일 벤치”가 완성됩니다.
+
+scorecard.yaml: 항목, Pass 기준, 가중치(너 우선순위 그대로)
+
+runner.py: (모델 3종)×(문장셋)×(조건: raw/TN, instruct variants, speaker variants) 돌리고, TTFA/RTF/예외를 CSV로 저장
+
+results.csv 스키마: model, mode(custom/design/clone), speaker, voice_description, instruct, set(A/B/C), text_id, ttfa_ms, rtf, sr, wav_path, error, human_pron_score, human_style_score ...
